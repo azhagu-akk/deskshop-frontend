@@ -22,21 +22,21 @@ const spaceCategories = [
     type: 'private_cabin',
     title: 'Private Cabins',
     subtitle: 'Quiet glass-walled suites built for focused startup and enterprise teams.',
-    image: '/images/type-private-cabin.jpg',
+    image: '/images/type-private-cabin.webp',
     tag: '2–20 seats',
   },
   {
     type: 'meeting_room',
     title: 'Meeting Rooms',
     subtitle: 'Presentation-ready boardrooms with acoustic walls and smart displays.',
-    image: '/images/type-meeting-room.jpg',
+    image: '/images/type-meeting-room.webp',
     tag: 'Hourly & Daily',
   },
   {
     type: 'shared_desk',
     title: 'Shared & Hot Desks',
     subtitle: 'Sunlit open lounges with high-speed Wi-Fi, cafe access, and flexible passes.',
-    image: '/images/type-shared-desk.jpg',
+    image: '/images/type-shared-desk.webp',
     tag: 'Flexible Passes',
   },
 ];
@@ -129,7 +129,7 @@ export default function LandingPage() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-2xl shadow-xl shadow-slate-900/10 sm:rounded-3xl dark:shadow-black/40">
         <img
-          src="/images/hero-lounge.jpg"
+          src="/images/hero-lounge.webp"
           alt="Sunlit modern DeskShop co-working lounge with oak desks and glass skyline windows"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -397,7 +397,7 @@ export default function LandingPage() {
         <div className="grid items-stretch lg:grid-cols-2">
           <div className="relative min-h-[220px] overflow-hidden sm:min-h-[280px] lg:min-h-[360px]">
             <img
-              src="/images/owner-cta-lounge.jpg"
+              src="/images/owner-cta-lounge.webp"
               alt="Warm golden-hour boutique co-working reception and lounge"
               className="absolute inset-0 h-full w-full object-cover"
             />
