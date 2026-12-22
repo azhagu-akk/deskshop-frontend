@@ -56,20 +56,20 @@ function MetricTile({ icon: Icon, label, value, helper, tone = 'slate' }) {
     slate: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
   };
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-900/60">
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
           <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{label}</p>
-          <p className="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-white">
+          <p className="mt-1 break-words text-base font-bold tabular-nums text-slate-900 sm:text-lg dark:text-white">
             {value}
           </p>
           {helper && (
-            <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
               {helper}
             </p>
           )}
         </div>
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${toneCls[tone] || toneCls.slate}`}>
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9 ${toneCls[tone] || toneCls.slate}`}>
           <Icon className="h-4 w-4" />
         </span>
       </div>
@@ -155,29 +155,33 @@ export default function OwnerDocumentsModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-2.5 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-4 lg:p-6"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex h-[94dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-slate-200 bg-white shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-slate-800">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-200">
-              <ShieldCheck className="h-5 w-5" />
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-slate-800">
+          <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center sm:gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 sm:h-11 sm:w-11 sm:rounded-2xl dark:bg-brand-500/15 dark:text-brand-200">
+              <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <h2
                   id="owner-details-title"
-                  className="truncate text-base font-bold text-slate-900 sm:text-lg dark:text-white"
+                  className="break-words text-sm font-bold text-slate-900 sm:text-lg dark:text-white"
                 >
                   {owner.businessName}
                 </h2>
                 <MiniBadge status={owner.verificationStatus} />
               </div>
-              <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                {owner.userId?.name || 'Owner'} · {owner.userId?.email}
+              <p className="mt-0.5 break-words text-[11px] leading-relaxed text-slate-500 sm:text-xs dark:text-slate-400">
+                {owner.userId?.name || 'Owner'} · <span className="break-all sm:break-normal">{owner.userId?.email}</span>
                 {owner.businessEmail && owner.businessEmail !== owner.userId?.email
-                  ? ` · Business: ${owner.businessEmail}`
+                  ? (
+                    <>
+                      {' '}· Business: <span className="break-all sm:break-normal">{owner.businessEmail}</span>
+                    </>
+                  )
                   : ''}
                 {owner.taxId ? ` · GST/Tax: ${owner.taxId}` : ''}
               </p>
@@ -188,14 +192,14 @@ export default function OwnerDocumentsModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="shrink-0 rounded-xl border border-slate-200 p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 sm:p-2 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50/70 px-5 py-2.5 sm:px-6 dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50/70 px-4 py-2 sm:flex-wrap sm:px-6 sm:py-2.5 dark:border-slate-800 dark:bg-slate-900/80">
           {[
             ['overview', 'Overview & Analytics'],
             ['workspaces', `Workspaces (${workspaces.length})`],
@@ -206,7 +210,7 @@ export default function OwnerDocumentsModal({
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition sm:px-3.5 sm:text-xs ${
                 tab === id
                   ? 'bg-brand-600 text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -218,7 +222,7 @@ export default function OwnerDocumentsModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5">
           <AlertBanner variant={feedback.variant || 'info'}>{feedback.message}</AlertBanner>
 
           {isLoading ? (
@@ -228,7 +232,7 @@ export default function OwnerDocumentsModal({
           ) : tab === 'overview' ? (
             <>
               {/* Analytics Grid */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
                 <MetricTile
                   icon={IndianRupee}
                   label="Total Revenue"
@@ -260,13 +264,13 @@ export default function OwnerDocumentsModal({
               </div>
 
               {/* Booking & Engagement Breakdown */}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-800/40">
                   <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    <TrendingUp className="h-3.5 w-3.5 text-brand-600" />
+                    <TrendingUp className="h-3.5 w-3.5 shrink-0 text-brand-600" />
                     Booking Breakdown
                   </h3>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                  <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
                     {[
                       ['Pending', analytics.pendingBookings ?? 0, 'text-amber-600 dark:text-amber-300'],
                       ['Confirmed', analytics.confirmedBookings ?? 0, 'text-emerald-600 dark:text-emerald-300'],
@@ -275,42 +279,42 @@ export default function OwnerDocumentsModal({
                     ].map(([label, val, cls]) => (
                       <div
                         key={label}
-                        className="flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-slate-900"
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-900"
                       >
-                        <span className="text-slate-600 dark:text-slate-400">{label}</span>
-                        <span className={`font-bold tabular-nums ${cls}`}>{val}</span>
+                        <span className="truncate text-slate-600 dark:text-slate-400">{label}</span>
+                        <span className={`shrink-0 font-bold tabular-nums ${cls}`}>{val}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-800/40">
                   <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    <MessageSquare className="h-3.5 w-3.5 text-brand-600" />
+                    <MessageSquare className="h-3.5 w-3.5 shrink-0 text-brand-600" />
                     Engagement &amp; Approvals
                   </h3>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
-                      <span className="text-slate-600 dark:text-slate-400">Inquiries</span>
-                      <span className="font-bold tabular-nums text-slate-900 dark:text-white">
+                  <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
+                      <span className="truncate text-slate-600 dark:text-slate-400">Inquiries</span>
+                      <span className="shrink-0 font-bold tabular-nums text-slate-900 dark:text-white">
                         {analytics.totalInquiries ?? 0}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
-                      <span className="text-slate-600 dark:text-slate-400">Open Inquiries</span>
-                      <span className="font-bold tabular-nums text-amber-600 dark:text-amber-300">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
+                      <span className="truncate text-slate-600 dark:text-slate-400">Open Inquiries</span>
+                      <span className="shrink-0 font-bold tabular-nums text-amber-600 dark:text-amber-300">
                         {analytics.openInquiries ?? 0}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
-                      <span className="text-slate-600 dark:text-slate-400">Meetings</span>
-                      <span className="font-bold tabular-nums text-slate-900 dark:text-white">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
+                      <span className="truncate text-slate-600 dark:text-slate-400">Meetings</span>
+                      <span className="shrink-0 font-bold tabular-nums text-slate-900 dark:text-white">
                         {analytics.totalMeetings ?? 0}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
-                      <span className="text-slate-600 dark:text-slate-400">Pending Spaces</span>
-                      <span className="font-bold tabular-nums text-amber-600 dark:text-amber-300">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-900">
+                      <span className="truncate text-slate-600 dark:text-slate-400">Pending Spaces</span>
+                      <span className="shrink-0 font-bold tabular-nums text-amber-600 dark:text-amber-300">
                         {analytics.pendingWorkspaces ?? 0}
                       </span>
                     </div>
@@ -319,51 +323,59 @@ export default function OwnerDocumentsModal({
               </div>
 
               {/* Business & Owner Contact Details */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs sm:p-4 dark:border-slate-800 dark:bg-slate-900/60">
                 <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Business &amp; Owner Information
                 </h3>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
-                    <p className="flex items-center gap-2">
-                      <Users className="h-3.5 w-3.5 text-slate-400" />
-                      <strong>Owner:</strong> {owner.userId?.name || '—'}
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <div className="min-w-0 space-y-2 text-slate-700 dark:text-slate-300">
+                    <p className="flex flex-wrap items-center gap-2">
+                      <Users className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span><strong>Owner:</strong> {owner.userId?.name || '—'}</span>
                       {owner.userId?.accountStatus && (
                         <MiniBadge status={owner.userId.accountStatus} />
                       )}
                     </p>
-                    <p className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 text-slate-400" />
-                      <strong>Login Email:</strong> {owner.userId?.email || '—'}
+                    <p className="flex items-start gap-2">
+                      <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span className="min-w-0 break-all sm:break-words">
+                        <strong>Login Email:</strong> {owner.userId?.email || '—'}
+                      </span>
                     </p>
-                    <p className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 text-slate-400" />
-                      <strong>Business Email:</strong> {owner.businessEmail || '—'}
+                    <p className="flex items-start gap-2">
+                      <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span className="min-w-0 break-all sm:break-words">
+                        <strong>Business Email:</strong> {owner.businessEmail || '—'}
+                      </span>
                     </p>
-                    <p className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5 text-slate-400" />
-                      <strong>Phone:</strong> {owner.businessPhone || owner.userId?.phone || '—'}
+                    <p className="flex items-start gap-2">
+                      <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span className="min-w-0 break-words">
+                        <strong>Phone:</strong> {owner.businessPhone || owner.userId?.phone || '—'}
+                      </span>
                     </p>
                   </div>
 
-                  <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
+                  <div className="min-w-0 space-y-2 text-slate-700 dark:text-slate-300">
                     <p className="flex items-start gap-2">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-                      <span>
+                      <span className="min-w-0 break-words">
                         <strong>Address:</strong>{' '}
                         {addressParts.length > 0 ? addressParts.join(', ') : 'Not provided'}
                       </span>
                     </p>
-                    <p className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-slate-400" />
-                      <strong>Email Verified:</strong>{' '}
-                      {owner.userId?.isEmailVerified ? 'Yes' : 'Not yet'}
+                    <p className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span>
+                        <strong>Email Verified:</strong>{' '}
+                        {owner.userId?.isEmailVerified ? 'Yes' : 'Not yet'}
+                      </span>
                     </p>
                     <p>
                       <strong>KYC Documents:</strong> {docs.length} uploaded
                     </p>
                     {owner.reviewedAt && (
-                      <p>
+                      <p className="break-words">
                         <strong>Last Reviewed:</strong>{' '}
                         {new Date(owner.reviewedAt).toLocaleString('en-IN')}
                         {owner.reviewedBy?.name ? ` by ${owner.reviewedBy.name}` : ''}
@@ -372,7 +384,7 @@ export default function OwnerDocumentsModal({
                   </div>
                 </div>
                 {owner.description && (
-                  <p className="mt-3 border-t border-slate-100 pt-3 text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  <p className="mt-3 border-t border-slate-100 pt-3 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
                     {owner.description}
                   </p>
                 )}
@@ -384,54 +396,95 @@ export default function OwnerDocumentsModal({
                 This owner has not created any workspaces yet.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-left text-xs">
-                  <thead className="border-b text-slate-500 dark:border-slate-800">
-                    <tr>
-                      <th className="py-2 pr-3">Workspace</th>
-                      <th className="py-2 pr-3">City</th>
-                      <th className="py-2 pr-3">Seats</th>
-                      <th className="py-2 pr-3">Rate</th>
-                      <th className="py-2 pr-3">Status</th>
-                      <th className="py-2 text-right">Visibility</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {workspaces.map((w) => (
-                      <tr key={w._id}>
-                        <td className="py-3 pr-3">
+              <>
+                {/* Mobile Card List */}
+                <ul className="space-y-2.5 sm:hidden">
+                  {workspaces.map((w) => (
+                    <li
+                      key={w._id}
+                      className="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/60"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
                           <p className="font-semibold text-slate-900 dark:text-white">{w.name}</p>
                           <p className="capitalize text-slate-500">
-                            {String(w.workspaceType || '').replace('_', ' ')}
+                            {String(w.workspaceType || '').replace('_', ' ')} · {w.address?.city || '—'}
                           </p>
-                        </td>
-                        <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">
-                          {w.address?.city || '—'}
-                        </td>
-                        <td className="py-3 pr-3 tabular-nums">{w.seatingCapacity}</td>
-                        <td className="py-3 pr-3 font-medium">
-                          {formatCurrency(w.pricing?.hourlyRate ?? w.pricing?.dailyRate, 'INR')}
+                        </div>
+                        <MiniBadge status={w.verificationStatus} />
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                        <span className="text-slate-600 dark:text-slate-300">
+                          <strong className="tabular-nums">{w.seatingCapacity}</strong> seats ·{' '}
+                          <strong>
+                            {formatCurrency(w.pricing?.hourlyRate ?? w.pricing?.dailyRate, 'INR')}
+                          </strong>
                           {w.pricing?.hourlyRate != null ? '/hr' : '/day'}
-                        </td>
-                        <td className="py-3 pr-3">
-                          <MiniBadge status={w.verificationStatus} />
-                        </td>
-                        <td className="py-3 text-right">
-                          <span
-                            className={`inline-flex rounded-full border px-2 py-0.5 font-semibold ${
-                              w.isPublished
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
-                                : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
-                            }`}
-                          >
-                            {w.isPublished ? 'Live' : 'Hidden'}
-                          </span>
-                        </td>
+                        </span>
+                        <span
+                          className={`inline-flex rounded-full border px-2 py-0.5 font-semibold ${
+                            w.isPublished
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
+                              : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
+                          }`}
+                        >
+                          {w.isPublished ? 'Live' : 'Hidden'}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tablet / Desktop Table */}
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className="w-full min-w-[560px] text-left text-xs">
+                    <thead className="border-b text-slate-500 dark:border-slate-800">
+                      <tr>
+                        <th className="py-2 pr-3">Workspace</th>
+                        <th className="py-2 pr-3">City</th>
+                        <th className="py-2 pr-3">Seats</th>
+                        <th className="py-2 pr-3">Rate</th>
+                        <th className="py-2 pr-3">Status</th>
+                        <th className="py-2 text-right">Visibility</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      {workspaces.map((w) => (
+                        <tr key={w._id}>
+                          <td className="py-3 pr-3">
+                            <p className="font-semibold text-slate-900 dark:text-white">{w.name}</p>
+                            <p className="capitalize text-slate-500">
+                              {String(w.workspaceType || '').replace('_', ' ')}
+                            </p>
+                          </td>
+                          <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">
+                            {w.address?.city || '—'}
+                          </td>
+                          <td className="py-3 pr-3 tabular-nums">{w.seatingCapacity}</td>
+                          <td className="py-3 pr-3 font-medium">
+                            {formatCurrency(w.pricing?.hourlyRate ?? w.pricing?.dailyRate, 'INR')}
+                            {w.pricing?.hourlyRate != null ? '/hr' : '/day'}
+                          </td>
+                          <td className="py-3 pr-3">
+                            <MiniBadge status={w.verificationStatus} />
+                          </td>
+                          <td className="py-3 text-right">
+                            <span
+                              className={`inline-flex rounded-full border px-2 py-0.5 font-semibold ${
+                                w.isPublished
+                                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                  : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
+                              }`}
+                            >
+                              {w.isPublished ? 'Live' : 'Hidden'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )
           ) : tab === 'bookings' ? (
             recentBookings.length === 0 ? (
@@ -439,42 +492,76 @@ export default function OwnerDocumentsModal({
                 No bookings recorded for this owner yet.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[600px] text-left text-xs">
-                  <thead className="border-b text-slate-500 dark:border-slate-800">
-                    <tr>
-                      <th className="py-2 pr-3">Ref</th>
-                      <th className="py-2 pr-3">Workspace</th>
-                      <th className="py-2 pr-3">Member</th>
-                      <th className="py-2 pr-3">Schedule</th>
-                      <th className="py-2 pr-3">Amount</th>
-                      <th className="py-2 text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {recentBookings.map((b) => (
-                      <tr key={b._id}>
-                        <td className="py-3 pr-3 font-mono">{b.bookingReference}</td>
-                        <td className="py-3 pr-3 font-medium text-slate-900 dark:text-white">
-                          {b.workspaceId?.name || '—'}
-                        </td>
-                        <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">
-                          {b.userId?.name || b.userId?.email || '—'}
-                        </td>
-                        <td className="py-3 pr-3 text-slate-500">
+              <>
+                {/* Mobile Card List */}
+                <ul className="space-y-2.5 sm:hidden">
+                  {recentBookings.map((b) => (
+                    <li
+                      key={b._id}
+                      className="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/60"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-slate-900 dark:text-white">
+                            {b.workspaceId?.name || '—'}
+                          </p>
+                          <p className="font-mono text-[11px] text-slate-500">{b.bookingReference}</p>
+                        </div>
+                        <MiniBadge status={b.status} />
+                      </div>
+                      <p className="mt-2 truncate text-slate-600 dark:text-slate-300">
+                        {b.userId?.name || b.userId?.email || '—'}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 dark:border-slate-800">
+                        <span className="text-slate-500">
                           {b.bookingDate} ({b.startTime}–{b.endTime})
-                        </td>
-                        <td className="py-3 pr-3 font-semibold">
+                        </span>
+                        <span className="font-bold text-slate-900 dark:text-white">
                           {formatCurrency(b.pricingSnapshot?.totalAmount, 'INR')}
-                        </td>
-                        <td className="py-3 text-right">
-                          <MiniBadge status={b.status} />
-                        </td>
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tablet / Desktop Table */}
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className="w-full min-w-[600px] text-left text-xs">
+                    <thead className="border-b text-slate-500 dark:border-slate-800">
+                      <tr>
+                        <th className="py-2 pr-3">Ref</th>
+                        <th className="py-2 pr-3">Workspace</th>
+                        <th className="py-2 pr-3">Member</th>
+                        <th className="py-2 pr-3">Schedule</th>
+                        <th className="py-2 pr-3">Amount</th>
+                        <th className="py-2 text-right">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      {recentBookings.map((b) => (
+                        <tr key={b._id}>
+                          <td className="py-3 pr-3 font-mono">{b.bookingReference}</td>
+                          <td className="py-3 pr-3 font-medium text-slate-900 dark:text-white">
+                            {b.workspaceId?.name || '—'}
+                          </td>
+                          <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">
+                            {b.userId?.name || b.userId?.email || '—'}
+                          </td>
+                          <td className="py-3 pr-3 text-slate-500">
+                            {b.bookingDate} ({b.startTime}–{b.endTime})
+                          </td>
+                          <td className="py-3 pr-3 font-semibold">
+                            {formatCurrency(b.pricingSnapshot?.totalAmount, 'INR')}
+                          </td>
+                          <td className="py-3 text-right">
+                            <MiniBadge status={b.status} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )
           ) : (
             <>
@@ -493,8 +580,8 @@ export default function OwnerDocumentsModal({
                         key={doc._id}
                         className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                          <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
                               <FileText className="h-4 w-4" />
                             </span>
@@ -511,7 +598,7 @@ export default function OwnerDocumentsModal({
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex shrink-0 items-center justify-end gap-2">
                             {href ? (
                               <a
                                 href={href}
@@ -567,11 +654,11 @@ export default function OwnerDocumentsModal({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex justify-end border-t border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Close
           </button>

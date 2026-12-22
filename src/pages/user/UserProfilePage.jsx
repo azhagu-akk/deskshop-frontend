@@ -270,7 +270,7 @@ export default function UserProfilePage() {
                   </div>
                   <Link
                     to="/owner/onboarding"
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 hover:text-black"
                   >
                     Manage Business Profile
                   </Link>

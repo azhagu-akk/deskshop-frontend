@@ -186,7 +186,7 @@ export default function RegisterPage() {
                 placeholder="hello@yourbusiness.com"
                 className={inputClassName}
                 {...register('businessEmail')}
-              />
+ma              />
             </FormField>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <FormField label="City" htmlFor="reg-city" error={errors.city?.message}>
