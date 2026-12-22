@@ -232,7 +232,17 @@ export default function OwnerDashboardPage() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Owner Dashboard</h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Real-time occupancy, booking approvals, inquiries, and revenue analytics (INR).
+              {ownerProfile?.businessName ? (
+                <>
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    {ownerProfile.businessName}
+                  </strong>
+                  {ownerProfile.businessEmail ? ` · ${ownerProfile.businessEmail}` : ''} — Real-time
+                  occupancy, booking approvals, inquiries, and revenue analytics (INR).
+                </>
+              ) : (
+                'Real-time occupancy, booking approvals, inquiries, and revenue analytics (INR).'
+              )}
             </p>
           </div>
           <button
@@ -711,6 +721,11 @@ export default function OwnerDashboardPage() {
       {tab === 'analytics' && (
         <AnalyticsPanel
           title="Bookings & Revenue Trend (INR)"
+          subtitle={
+            ownerProfile?.businessName
+              ? `${ownerProfile.businessName}${ownerProfile.businessEmail ? ` · ${ownerProfile.businessEmail}` : ''}`
+              : undefined
+          }
           chartType="bar"
           analyticsData={analyticsData}
           isLoading={analyticsLoading}

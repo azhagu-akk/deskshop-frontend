@@ -38,6 +38,7 @@ export default function RegisterPage() {
       password: '',
       confirmPassword: '',
       businessName: '',
+      businessEmail: '',
       businessPhone: '',
       city: '',
     },
@@ -58,6 +59,7 @@ export default function RegisterPage() {
         ...(values.role === 'owner'
           ? {
               businessName: values.businessName,
+              businessEmail: values.businessEmail || values.email,
               businessPhone: values.businessPhone || values.phone || undefined,
               businessAddress: values.city ? { city: values.city } : undefined,
             }
@@ -111,7 +113,7 @@ export default function RegisterPage() {
               className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
                 active
                   ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-100'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 hover:text-black'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -171,6 +173,19 @@ export default function RegisterPage() {
                 placeholder="WorkNest Coworking Pvt. Ltd."
                 className={inputClassName}
                 {...register('businessName')}
+              />
+            </FormField>
+            <FormField
+              label="Business email"
+              htmlFor="reg-business-email"
+              error={errors.businessEmail?.message}
+            >
+              <input
+                id="reg-business-email"
+                type="email"
+                placeholder="hello@yourbusiness.com"
+                className={inputClassName}
+                {...register('businessEmail')}
               />
             </FormField>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

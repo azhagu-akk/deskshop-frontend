@@ -337,15 +337,20 @@ export default function AdminDashboardPage() {
                   const rejecting = busyKey === `owner:${o._id}:rejected`;
                   return (
                     <tr key={o._id}>
-                      <td className="py-3.5 pr-4 font-semibold">
+                      <td className="py-3.5 pr-4">
                         <button
                           type="button"
                           onClick={() => setDocsModalState({ owner: o, tab: 'overview' })}
                           title="View owner details & analytics"
-                          className="text-left text-slate-900 transition hover:text-brand-600 hover:underline dark:text-white dark:hover:text-brand-400"
+                          className="text-left font-semibold text-slate-900 transition hover:text-brand-600 hover:underline dark:text-white dark:hover:text-brand-400"
                         >
                           {o.businessName}
                         </button>
+                        {o.businessEmail && (
+                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                            {o.businessEmail}
+                          </p>
+                        )}
                       </td>
                       <td className="py-3.5 pr-4 text-xs text-slate-600 dark:text-slate-400">
                         {o.userId?.name} <br></br>
@@ -568,7 +573,10 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="py-3.5 pr-4">
                         <div className="flex flex-col">
-                          <span className="font-medium text-slate-800 dark:text-slate-200">
+                          <span
+                            title={w.ownerProfileId?.businessEmail || undefined}
+                            className="font-medium text-slate-800 dark:text-slate-200"
+                          >
                             {w.ownerProfileId?.businessName || '—'}
                           </span>
                           <span

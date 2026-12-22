@@ -22,6 +22,12 @@ export const registerSchema = z
     password: passwordRule,
     confirmPassword: z.string().min(1, 'Please confirm your password.'),
     businessName: z.string().trim().max(150).optional().or(z.literal('')),
+    businessEmail: z
+      .string()
+      .trim()
+      .email('Enter a valid business email address.')
+      .optional()
+      .or(z.literal('')),
     businessPhone: z.string().trim().max(20).optional().or(z.literal('')),
     city: z.string().trim().max(100).optional().or(z.literal('')),
   })
@@ -38,6 +44,13 @@ export const registerSchema = z
         code: z.ZodIssueCode.custom,
         path: ['businessName'],
         message: 'Business name is required for space owners.',
+      });
+    }
+    if (data.role === 'owner' && !data.businessEmail?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['businessEmail'],
+        message: 'Business email is required for space owners.',
       });
     }
   });

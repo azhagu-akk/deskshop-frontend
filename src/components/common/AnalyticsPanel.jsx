@@ -47,6 +47,7 @@ function CustomTooltip({ active, payload, label }) {
 
 export default function AnalyticsPanel({
   title,
+  subtitle,
   chartType = 'line',
   analyticsData,
   isLoading,
@@ -71,7 +72,9 @@ export default function AnalyticsPanel({
         <div>
           <h2 className="text-base font-bold text-slate-900 dark:text-white">{title}</h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Filter by date range or switch between daily, weekly, and monthly views.
+            {subtitle
+              ? `${subtitle} · Filter by date range or switch between daily, weekly, and monthly views.`
+              : 'Filter by date range or switch between daily, weekly, and monthly views.'}
           </p>
         </div>
 

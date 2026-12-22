@@ -176,6 +176,9 @@ export default function OwnerDocumentsModal({
               </div>
               <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
                 {owner.userId?.name || 'Owner'} · {owner.userId?.email}
+                {owner.businessEmail && owner.businessEmail !== owner.userId?.email
+                  ? ` · Business: ${owner.businessEmail}`
+                  : ''}
                 {owner.taxId ? ` · GST/Tax: ${owner.taxId}` : ''}
               </p>
             </div>
