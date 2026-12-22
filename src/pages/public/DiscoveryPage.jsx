@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 import WorkspaceCard from '../../components/cards/WorkspaceCard.jsx';
 import BackButton from '../../components/common/BackButton.jsx';
 import DateInput from '../../components/common/DateInput.jsx';
-import { AlertBanner, inputClassName } from '../../components/common/FormField.jsx';
+import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
 import Pagination from '../../components/common/Pagination.jsx';
 import TimeInput from '../../components/common/TimeInput.jsx';
 import WorkspaceCompareModal from '../../components/modals/WorkspaceCompareModal.jsx';
@@ -32,7 +32,7 @@ const initialFilters = {
   startTime: '',
   endTime: '',
   amenities: [],
-  sort: 'relevance',
+  sort: 'newest',
   page: 1,
   limit: 30,
 };
@@ -341,6 +341,7 @@ export default function DiscoveryPage() {
                   value={filters.sort}
                   onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value, page: 1 }))}
                 >
+                  <option value="newest">Sort: Newest First</option>
                   <option value="relevance">Sort: Relevance</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
@@ -393,41 +394,62 @@ export default function DiscoveryPage() {
               Transparent deterministic scoring — Capacity (25%) · Area (20%) · Budget (20%) ·
               Location (15%) · Amenities (15%) · Workspace Type (5%). Not AI-generated.
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <input
-                type="number"
-                min={1}
-                placeholder="Team size"
-                className={inputClassName}
-                value={matchInput.teamSize}
-                onChange={(e) => setMatchInput((m) => ({ ...m, teamSize: e.target.value }))}
-              />
-              <input
-                type="number"
-                min={0}
-                placeholder="Min area sq.ft"
-                className={inputClassName}
-                value={matchInput.requiredAreaSqFt}
-                onChange={(e) => setMatchInput((m) => ({ ...m, requiredAreaSqFt: e.target.value }))}
-              />
-              <input
-                type="number"
-                min={0}
-                placeholder="Max ₹/hr"
-                className={inputClassName}
-                value={matchInput.maxBudget}
-                onChange={(e) => setMatchInput((m) => ({ ...m, maxBudget: e.target.value }))}
-              />
-              <input
-                placeholder="Preferred city"
-                className={inputClassName}
-                value={matchInput.preferredCity}
-                onChange={(e) => setMatchInput((m) => ({ ...m, preferredCity: e.target.value }))}
-              />
+            <div className="mt-4 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <FormField label="Team Size (seats)" htmlFor="match-team-size">
+                <input
+                  id="match-team-size"
+                  name="teamSize"
+                  type="number"
+                  min={1}
+                  placeholder="e.g. 4"
+                  className={inputClassName}
+                  value={matchInput.teamSize}
+                  onChange={(e) => setMatchInput((m) => ({ ...m, teamSize: e.target.value }))}
+                />
+              </FormField>
+
+              <FormField label="Min Area (sq.ft.)" htmlFor="match-min-area">
+                <input
+                  id="match-min-area"
+                  name="requiredAreaSqFt"
+                  type="number"
+                  min={0}
+                  placeholder="e.g. 300"
+                  className={inputClassName}
+                  value={matchInput.requiredAreaSqFt}
+                  onChange={(e) => setMatchInput((m) => ({ ...m, requiredAreaSqFt: e.target.value }))}
+                />
+              </FormField>
+
+              <FormField label="Max Budget (₹/hr)" htmlFor="match-max-budget">
+                <input
+                  id="match-max-budget"
+                  name="maxBudget"
+                  type="number"
+                  min={0}
+                  placeholder="e.g. 1500"
+                  className={inputClassName}
+                  value={matchInput.maxBudget}
+                  onChange={(e) => setMatchInput((m) => ({ ...m, maxBudget: e.target.value }))}
+                />
+              </FormField>
+
+              <FormField label="Preferred City" htmlFor="match-city">
+                <input
+                  id="match-city"
+                  name="preferredCity"
+                  type="text"
+                  placeholder="e.g. Bengaluru"
+                  className={inputClassName}
+                  value={matchInput.preferredCity}
+                  onChange={(e) => setMatchInput((m) => ({ ...m, preferredCity: e.target.value }))}
+                />
+              </FormField>
+
               <button
                 type="submit"
                 disabled={matchLoading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
               >
                 {matchLoading && <Loader2 className="h-4 w-4 animate-spin" />}
                 Find Matches

@@ -108,7 +108,7 @@ export default function LandingPage() {
 
   const { data: featuredData, isLoading: featuredLoading } = useQuery({
     queryKey: ['landing-featured-workspaces'],
-    queryFn: () => searchService.workspaces({ sort: 'rating', limit: 3, page: 1 }),
+    queryFn: () => searchService.workspaces({ sort: 'newest', limit: 3, page: 1 }),
     retry: 1,
     staleTime: 60_000,
   });
