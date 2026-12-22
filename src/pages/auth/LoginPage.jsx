@@ -17,6 +17,7 @@ export default function LoginPage() {
   const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [successMessage, setSuccessMessage] = useState(location.state?.successMessage || '');
 
   const {
     register,
@@ -24,11 +25,12 @@ export default function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: location.state?.prefillEmail || '', password: '' },
   });
 
   const onSubmit = async (values) => {
     setServerError('');
+    setSuccessMessage('');
     try {
       const res = await authService.login(values);
       const payload = res.data;
@@ -57,6 +59,7 @@ export default function LoginPage() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+        <AlertBanner variant="success">{successMessage}</AlertBanner>
         <AlertBanner variant="error">{serverError}</AlertBanner>
 
         <FormField label="Email address" htmlFor="login-email" error={errors.email?.message}>

@@ -1,22 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Building2, Eye, EyeOff, Loader2, User } from 'lucide-react';
-import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
-import { getRoleHomePath } from '../../hooks/useAuth.js';
 import { authService } from '../../services/authService.js';
-import { setCredentials } from '../../store/slices/authSlice.js';
 import { parseApiError } from '../../utils/format.js';
 import { registerSchema } from '../../validations/authSchemas.js';
 
 export default function RegisterPage() {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const redirectTimerRef = useRef(null);
   const [serverError, setServerError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    };
+  }, []);
 
   const {
     register,
@@ -43,6 +47,7 @@ export default function RegisterPage() {
 
   const onSubmit = async (values) => {
     setServerError('');
+    setSuccessMessage('');
     try {
       const payload = {
         name: values.name,
@@ -60,8 +65,22 @@ export default function RegisterPage() {
       };
 
       const res = await authService.register(payload);
-      dispatch(setCredentials(res.data));
-      navigate(getRoleHomePath(res.data.user.role), { replace: true });
+      // Clear refresh cookie so the newly registered user signs in explicitly from /login
+      await authService.logout().catch(() => {});
+
+      const msg =
+        res.message ||
+        (values.role === 'owner'
+          ? 'Owner account created successfully! Please sign in.'
+          : 'Account created successfully! Please sign in.');
+
+      setSuccessMessage(`${msg} Redirecting to sign in…`);
+      redirectTimerRef.current = setTimeout(() => {
+        navigate('/login', {
+          replace: true,
+          state: { successMessage: msg, prefillEmail: values.email },
+        });
+      }, 1200);
     } catch (err) {
       setServerError(parseApiError(err, 'Could not create your account.'));
     }
@@ -104,6 +123,7 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4" noValidate>
         <AlertBanner variant="error">{serverError}</AlertBanner>
+        <AlertBanner variant="success">{successMessage}</AlertBanner>
 
         <FormField label="Full name" htmlFor="reg-name" error={errors.name?.message}>
           <input
@@ -233,11 +253,11 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || Boolean(successMessage)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-          {isSubmitting ? 'Creating account…' : 'Create Account'}
+          {successMessage ? 'Redirecting to Sign In…' : isSubmitting ? 'Creating account…' : 'Create Account'}
         </button>
       </form>
 
