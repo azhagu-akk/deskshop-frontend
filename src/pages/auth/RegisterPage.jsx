@@ -89,7 +89,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="card-surface p-7 sm:p-8">
+    <div className="card-surface p-5 shadow-xl shadow-slate-900/5 sm:p-7 dark:shadow-black/30">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           Create your account
