@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -6,6 +6,7 @@ import {
   Building2,
   CheckCircle2,
   Clock3,
+  ExternalLink,
   FileText,
   Loader2,
   ShieldAlert,
@@ -15,6 +16,7 @@ import {
 import { useDispatch } from 'react-redux';
 import BackButton from '../../components/common/BackButton.jsx';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
+import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions.js';
 import { ownerService } from '../../services/ownerService.js';
 import { setOwnerProfile } from '../../store/slices/authSlice.js';
 import { parseApiError } from '../../utils/format.js';
@@ -46,9 +48,16 @@ const STATUS_BADGES = {
 export default function OwnerOnboardingPage() {
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
-  const [docType, setDocType] = useState('business_registration');
+  const { documentTypes } = useWorkspaceOptions({ activeOnly: true });
+  const [docType, setDocType] = useState('');
   const [uploading, setUploading] = useState(false);
   const [feedback, setFeedback] = useState({ variant: '', message: '' });
+
+  useEffect(() => {
+    if (documentTypes.length > 0 && !documentTypes.some((d) => d.value === docType)) {
+      setDocType(documentTypes[0].value);
+    }
+  }, [documentTypes, docType]);
 
   const { data, isLoading } = useQuery({
     queryKey: ['owner-profile'],
@@ -139,8 +148,10 @@ export default function OwnerOnboardingPage() {
     );
   }
 
-  const canManageDocs =
-    profile && (profile.verificationStatus === 'pending' || profile.verificationStatus === 'rejected');
+  const canUploadDocs = Boolean(profile && profile.verificationStatus !== 'suspended');
+  const canDeleteDocs = Boolean(
+    profile && (profile.verificationStatus === 'pending' || profile.verificationStatus === 'rejected')
+  );
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
@@ -283,17 +294,18 @@ export default function OwnerOnboardingPage() {
           </p>
         ) : (
           <>
-            {canManageDocs && (
+            {canUploadDocs && (
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <select
                   value={docType}
                   onChange={(e) => setDocType(e.target.value)}
                   className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 >
-                  <option value="business_registration">Business Registration</option>
-                  <option value="identity_proof">Identity Proof</option>
-                  <option value="address_proof">Address Proof</option>
-                  <option value="other">Other Document</option>
+                  {documentTypes.map((dt) => (
+                    <option key={dt.value} value={dt.value}>
+                      {dt.label}
+                    </option>
+                  ))}
                 </select>
 
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900">
@@ -335,16 +347,31 @@ export default function OwnerOnboardingPage() {
                       </div>
                     </div>
 
-                    {canManageDocs && (
-                      <button
-                        type="button"
-                        onClick={() => onDeleteDoc(doc._id)}
-                        className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15"
-                        aria-label={`Remove ${doc.fileName}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {(doc.signedUrl || doc.url) && (
+                        <a
+                          href={doc.signedUrl || doc.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="View uploaded document"
+                          aria-label={`View ${doc.fileName}`}
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-500/15 dark:hover:text-brand-300"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                      {canDeleteDocs && (
+                        <button
+                          type="button"
+                          onClick={() => onDeleteDoc(doc._id)}
+                          title="Remove document"
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15"
+                          aria-label={`Remove ${doc.fileName}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
                   </li>
                 ))
               )}

@@ -6,6 +6,7 @@ import {
   Ban,
   Building2,
   CheckCircle2,
+  FileText,
   IndianRupee,
   Loader2,
   ShieldCheck,
@@ -23,6 +24,7 @@ import { AlertBanner, inputClassName } from '../../components/common/FormField.j
 import Pagination from '../../components/common/Pagination.jsx';
 import StatCard from '../../components/common/StatCard.jsx';
 import WorkspaceOptionsManager from '../../components/common/WorkspaceOptionsManager.jsx';
+import OwnerDocumentsModal from '../../components/modals/OwnerDocumentsModal.jsx';
 import {
   adminService,
   amenityService,
@@ -58,6 +60,7 @@ export default function AdminDashboardPage() {
   const [busyKey, setBusyKey] = useState('');
   const [rejectModal, setRejectModal] = useState(null); // { type: 'owner'|'workspace', id, name }
   const [rejectReason, setRejectReason] = useState('');
+  const [docsModalOwner, setDocsModalOwner] = useState(null);
   const [newAmenity, setNewAmenity] = useState({ name: '', category: 'facility', icon: 'CheckCircle2' });
   const [wsBusinessFilter, setWsBusinessFilter] = useState('');
   const [wsOwnerFilter, setWsOwnerFilter] = useState('');
@@ -323,6 +326,7 @@ export default function AdminDashboardPage() {
                   <th className="py-2.5 pr-4">Business</th>
                   <th className="py-2.5 pr-4">Owner</th>
                   <th className="py-2.5 pr-4">Workspaces</th>
+                  <th className="py-2.5 pr-4">Documents</th>
                   <th className="py-2.5 pr-4">Status</th>
                   <th className="py-2.5 text-right">Actions</th>
                 </tr>
@@ -387,6 +391,21 @@ export default function AdminDashboardPage() {
                             </div>
                           );
                         })()}
+                      </td>
+                      <td className="py-3.5 pr-4">
+                        <button
+                          type="button"
+                          onClick={() => setDocsModalOwner(o)}
+                          title="View submitted KYC documents"
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums transition ${
+                            (o.documents?.length || 0) > 0
+                              ? 'border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500/25'
+                              : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-400 hover:text-black'
+                          }`}
+                        >
+                          <FileText className="h-3 w-3" />
+                          {o.documents?.length || 0} {(o.documents?.length || 0) === 1 ? 'doc' : 'docs'}
+                        </button>
                       </td>
                       <td className="py-3.5 pr-4">
                         <StatusBadge status={o.verificationStatus} />
@@ -854,6 +873,11 @@ export default function AdminDashboardPage() {
           </form>
         </div>
       )}
+
+      <OwnerDocumentsModal
+        owner={docsModalOwner}
+        onClose={() => setDocsModalOwner(null)}
+      />
     </div>
   );
 }

@@ -90,7 +90,7 @@ function OptionSection({
           ) : (
             <Plus className="h-3.5 w-3.5" />
           )}
-          Add {kind === 'workspace_type' ? 'Type' : 'Tag'}
+          Add {kind === 'workspace_type' ? 'Type' : kind === 'document_type' ? 'Document Type' : 'Tag'}
         </button>
       </form>
 
@@ -154,7 +154,7 @@ export default function WorkspaceOptionsManager({ mode = 'owner' }) {
   const queryClient = useQueryClient();
   const [feedback, setFeedback] = useState({ variant: '', message: '' });
 
-  const { workspaceTypes, environmentTags, isLoading } = useWorkspaceOptions({
+  const { workspaceTypes, environmentTags, documentTypes, isLoading } = useWorkspaceOptions({
     activeOnly: false,
   });
 
@@ -203,6 +203,19 @@ export default function WorkspaceOptionsManager({ mode = 'owner' }) {
           description="Examples: Quiet Focus, Collaborative, Rooftop Vibe, Pet Friendly."
           placeholder="New environment tag label"
           options={environmentTags}
+          isAdmin={isAdmin}
+          onMutated={refresh}
+          setFeedback={setFeedback}
+        />
+      </div>
+
+      <div className="border-t border-slate-100 pt-6 dark:border-slate-800">
+        <OptionSection
+          kind="document_type"
+          title="Verification Document Types"
+          description="Controls the KYC dropdown shown to space owners (e.g., Business Registration, GST Certificate, Address Proof)."
+          placeholder="New document type label"
+          options={documentTypes}
           isAdmin={isAdmin}
           onMutated={refresh}
           setFeedback={setFeedback}
