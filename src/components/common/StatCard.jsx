@@ -1,4 +1,12 @@
-export default function StatCard({ icon: Icon, label, value, helper, tone = 'brand' }) {
+export default function StatCard({
+  icon: Icon,
+  label,
+  value,
+  helper,
+  tone = 'brand',
+  onClick,
+  active = false,
+}) {
   const tones = {
     brand: 'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-100',
     emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300',
@@ -7,8 +15,16 @@ export default function StatCard({ icon: Icon, label, value, helper, tone = 'bra
     rose: 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300',
   };
 
+  const Wrapper = onClick ? 'button' : 'div';
+
   return (
-    <div className="card-surface p-5">
+    <Wrapper
+      type={onClick ? 'button' : undefined}
+      onClick={onClick}
+      className={`card-surface w-full p-5 text-left transition ${
+        onClick ? 'hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500/50' : ''
+      } ${active ? 'border-brand-500 ring-2 ring-brand-500/20 dark:border-brand-500' : ''}`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
@@ -27,6 +43,6 @@ export default function StatCard({ icon: Icon, label, value, helper, tone = 'bra
           </span>
         )}
       </div>
-    </div>
+    </Wrapper>
   );
 }

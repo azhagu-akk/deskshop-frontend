@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Clock3, Heart, MessageSquare, Star, Users, XCircle } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import WorkspaceCard from '../../components/cards/WorkspaceCard.jsx';
 import ActionIconButton from '../../components/common/ActionIconButton.jsx';
 import BackButton from '../../components/common/BackButton.jsx';
@@ -72,7 +73,14 @@ function StatusBadge({ status = '' }) {
 
 export default function UserDashboardPage() {
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState('bookings');
+  const [searchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab');
+  const [tab, setTab] = useState(
+    ['bookings', 'favorites', 'inquiries', 'meetings'].includes(initialTab)
+      ? initialTab
+      : 'bookings'
+  );
+  const [bookingStatusFilter, setBookingStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const limit = 30;
   const [feedback, setFeedback] = useState({ variant: '', message: '' });
@@ -86,8 +94,13 @@ export default function UserDashboardPage() {
   const stats = dashData?.data?.stats || {};
 
   const { data: bookingsData } = useQuery({
-    queryKey: ['my-bookings', page, limit],
-    queryFn: () => bookingService.myBookings({ page, limit }),
+    queryKey: ['my-bookings', page, limit, bookingStatusFilter],
+    queryFn: () =>
+      bookingService.myBookings({
+        page,
+        limit,
+        ...(bookingStatusFilter ? { status: bookingStatusFilter } : {}),
+      }),
     enabled: tab === 'bookings',
   });
   const bookings = bookingsData?.data?.bookings || [];
@@ -186,15 +199,52 @@ export default function UserDashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={CalendarIcon} label="Total Bookings" value={stats.totalBookings ?? 0} />
-        <StatCard icon={Clock3} label="Pending" value={stats.pendingBookings ?? 0} tone="amber" />
+        <StatCard
+          icon={CalendarIcon}
+          label="Total Bookings"
+          value={stats.totalBookings ?? 0}
+          active={tab === 'bookings' && bookingStatusFilter === ''}
+          onClick={() => {
+            setTab('bookings');
+            setBookingStatusFilter('');
+            setPage(1);
+          }}
+        />
+        <StatCard
+          icon={Clock3}
+          label="Pending"
+          value={stats.pendingBookings ?? 0}
+          tone="amber"
+          active={tab === 'bookings' && bookingStatusFilter === 'pending'}
+          onClick={() => {
+            setTab('bookings');
+            setBookingStatusFilter('pending');
+            setPage(1);
+          }}
+        />
         <StatCard
           icon={CheckCircle2}
           label="Completed"
           value={stats.completedBookings ?? 0}
           tone="emerald"
+          active={tab === 'bookings' && bookingStatusFilter === 'completed'}
+          onClick={() => {
+            setTab('bookings');
+            setBookingStatusFilter('completed');
+            setPage(1);
+          }}
         />
-        <StatCard icon={Heart} label="Saved Spaces" value={stats.favoritesCount ?? 0} tone="rose" />
+        <StatCard
+          icon={Heart}
+          label="Saved Spaces"
+          value={stats.favoritesCount ?? 0}
+          tone="rose"
+          active={tab === 'favorites'}
+          onClick={() => {
+            setTab('favorites');
+            setPage(1);
+          }}
+        />
       </div>
 
       <AlertBanner variant={feedback.variant || 'info'}>{feedback.message}</AlertBanner>
@@ -225,9 +275,40 @@ export default function UserDashboardPage() {
       </div>
 
       {tab === 'bookings' && (
-        <div className="card-surface overflow-x-auto p-5">
+        <div className="card-surface space-y-4 overflow-x-auto p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              ['', 'All'],
+              ['pending', 'Pending'],
+              ['confirmed', 'Confirmed'],
+              ['completed', 'Completed'],
+              ['rejected', 'Rejected'],
+              ['cancelled', 'Cancelled'],
+            ].map(([value, label]) => (
+              <button
+                key={value || 'all'}
+                type="button"
+                onClick={() => {
+                  setBookingStatusFilter(value);
+                  setPage(1);
+                }}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                  bookingStatusFilter === value
+                    ? 'border-brand-600 bg-brand-600 text-white shadow-xs'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
           {bookings.length === 0 ? (
-            <p className="py-8 text-center text-sm text-slate-500">No bookings yet.</p>
+            <p className="py-8 text-center text-sm text-slate-500">
+              {bookingStatusFilter
+                ? `No ${bookingStatusFilter} bookings found.`
+                : 'No bookings yet.'}
+            </p>
           ) : (
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800">
@@ -245,7 +326,18 @@ export default function UserDashboardPage() {
                 {bookings.map((b) => (
                   <tr key={b._id}>
                     <td className="py-3 pr-4 font-mono text-xs">{b.bookingReference}</td>
-                    <td className="py-3 pr-4 font-medium">{b.workspaceId?.name}</td>
+                    <td className="py-3 pr-4 font-medium">
+                      {b.workspaceId?._id ? (
+                        <Link
+                          to={`/workspaces/${b.workspaceId.slug || b.workspaceId._id}`}
+                          className="text-slate-900 transition hover:text-brand-600 hover:underline dark:text-white dark:hover:text-brand-400"
+                        >
+                          {b.workspaceId.name}
+                        </Link>
+                      ) : (
+                        b.workspaceId?.name || '—'
+                      )}
+                    </td>
                     <td className="py-3 pr-4 text-xs">
                       {b.bookingDate} ({b.startTime}–{b.endTime})
                     </td>

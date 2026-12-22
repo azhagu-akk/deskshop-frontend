@@ -27,7 +27,7 @@ export function GuestRoute() {
 
   if (!isInitialized) return <FullPageLoader />;
   if (isAuthenticated && user) {
-    return <Navigate to={getRoleHomePath(user.role)} replace />;
+    return <Navigate to="/" replace />;
   }
   return <Outlet />;
 }

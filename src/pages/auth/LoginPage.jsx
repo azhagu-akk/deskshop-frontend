@@ -5,7 +5,6 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
-import { getRoleHomePath } from '../../hooks/useAuth.js';
 import { authService } from '../../services/authService.js';
 import { setCredentials } from '../../store/slices/authSlice.js';
 import { parseApiError } from '../../utils/format.js';
@@ -40,7 +39,7 @@ export default function LoginPage() {
       if (redirectTo && redirectTo !== '/login' && redirectTo !== '/register') {
         navigate(redirectTo, { replace: true });
       } else {
-        navigate(getRoleHomePath(payload.user.role), { replace: true });
+        navigate('/', { replace: true });
       }
     } catch (err) {
       setServerError(parseApiError(err, 'Invalid email or password.'));
