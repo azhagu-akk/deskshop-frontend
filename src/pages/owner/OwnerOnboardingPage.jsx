@@ -149,9 +149,7 @@ export default function OwnerOnboardingPage() {
   }
 
   const canUploadDocs = Boolean(profile && profile.verificationStatus !== 'suspended');
-  const canDeleteDocs = Boolean(
-    profile && (profile.verificationStatus === 'pending' || profile.verificationStatus === 'rejected')
-  );
+  const canDeleteDocs = Boolean(profile && profile.verificationStatus !== 'suspended');
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">

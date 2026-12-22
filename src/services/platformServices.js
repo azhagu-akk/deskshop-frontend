@@ -118,6 +118,9 @@ export const adminService = {
   users: (params = {}) => apiClient.get('/admin/users', { params }).then((r) => r.data),
   setUserStatus: (id, payload) => apiClient.patch(`/admin/users/${id}/status`, payload).then((r) => r.data),
   owners: (params = {}) => apiClient.get('/admin/owners', { params }).then((r) => r.data),
+  ownerDetails: (id) => apiClient.get(`/admin/owners/${id}/details`).then((r) => r.data),
+  deleteOwnerDocument: (ownerId, docId) =>
+    apiClient.delete(`/admin/owners/${ownerId}/documents/${docId}`).then((r) => r.data),
   verifyOwner: (id, payload) => apiClient.patch(`/admin/owners/${id}/verify`, payload).then((r) => r.data),
   workspaces: (params = {}) => apiClient.get('/admin/workspaces', { params }).then((r) => r.data),
   verifyWorkspace: (id, payload) => apiClient.patch(`/admin/workspaces/${id}/verify`, payload).then((r) => r.data),

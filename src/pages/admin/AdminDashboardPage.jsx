@@ -60,7 +60,7 @@ export default function AdminDashboardPage() {
   const [busyKey, setBusyKey] = useState('');
   const [rejectModal, setRejectModal] = useState(null); // { type: 'owner'|'workspace', id, name }
   const [rejectReason, setRejectReason] = useState('');
-  const [docsModalOwner, setDocsModalOwner] = useState(null);
+  const [docsModalState, setDocsModalState] = useState(null); // { owner, tab }
   const [newAmenity, setNewAmenity] = useState({ name: '', category: 'facility', icon: 'CheckCircle2' });
   const [wsBusinessFilter, setWsBusinessFilter] = useState('');
   const [wsOwnerFilter, setWsOwnerFilter] = useState('');
@@ -337,8 +337,15 @@ export default function AdminDashboardPage() {
                   const rejecting = busyKey === `owner:${o._id}:rejected`;
                   return (
                     <tr key={o._id}>
-                      <td className="py-3.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                        {o.businessName}
+                      <td className="py-3.5 pr-4 font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setDocsModalState({ owner: o, tab: 'overview' })}
+                          title="View owner details & analytics"
+                          className="text-left text-slate-900 transition hover:text-brand-600 hover:underline dark:text-white dark:hover:text-brand-400"
+                        >
+                          {o.businessName}
+                        </button>
                       </td>
                       <td className="py-3.5 pr-4 text-xs text-slate-600 dark:text-slate-400">
                         {o.userId?.name} <br></br>
@@ -395,7 +402,7 @@ export default function AdminDashboardPage() {
                       <td className="py-3.5 pr-4">
                         <button
                           type="button"
-                          onClick={() => setDocsModalOwner(o)}
+                          onClick={() => setDocsModalState({ owner: o, tab: 'documents' })}
                           title="View submitted KYC documents"
                           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums transition ${
                             (o.documents?.length || 0) > 0
@@ -875,8 +882,9 @@ export default function AdminDashboardPage() {
       )}
 
       <OwnerDocumentsModal
-        owner={docsModalOwner}
-        onClose={() => setDocsModalOwner(null)}
+        owner={docsModalState?.owner || null}
+        initialTab={docsModalState?.tab || 'overview'}
+        onClose={() => setDocsModalState(null)}
       />
     </div>
   );
