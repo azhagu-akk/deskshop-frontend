@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
 import { authService } from '../../services/authService.js';
@@ -13,6 +13,8 @@ export default function ResetPasswordPage() {
   const token = searchParams.get('token') || '';
   const [serverError, setServerError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const {
     register,
@@ -58,12 +60,23 @@ export default function ResetPasswordPage() {
           error={errors.newPassword?.message}
           hint="Min 8 chars, upper, lower, number"
         >
-          <input
-            id="reset-password"
-            type="password"
-            className={inputClassName}
-            {...register('newPassword')}
-          />
+          <div className="relative">
+            <input
+              id="reset-password"
+              type={showNew ? 'text' : 'password'}
+              className={`${inputClassName} pr-10`}
+              {...register('newPassword')}
+            />
+            <button
+              type="button"
+              onClick={() => setShowNew((v) => !v)}
+              aria-label={showNew ? 'Hide new password' : 'Show new password'}
+              title={showNew ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+            >
+              {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
         </FormField>
 
         <FormField
@@ -71,12 +84,23 @@ export default function ResetPasswordPage() {
           htmlFor="reset-confirm"
           error={errors.confirmPassword?.message}
         >
-          <input
-            id="reset-confirm"
-            type="password"
-            className={inputClassName}
-            {...register('confirmPassword')}
-          />
+          <div className="relative">
+            <input
+              id="reset-confirm"
+              type={showConfirm ? 'text' : 'password'}
+              className={`${inputClassName} pr-10`}
+              {...register('confirmPassword')}
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirm((v) => !v)}
+              aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+              title={showConfirm ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+            >
+              {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
         </FormField>
 
         <button

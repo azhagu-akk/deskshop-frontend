@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Camera, Loader2, Lock, SlidersHorizontal, User } from 'lucide-react';
+import { Camera, Eye, EyeOff, Loader2, Lock, SlidersHorizontal, User } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import BackButton from '../../components/common/BackButton.jsx';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
@@ -20,6 +20,11 @@ export default function UserProfilePage() {
   const [activeTab, setActiveTab] = useState('profile');
   const [feedback, setFeedback] = useState({ variant: '', message: '' });
   const [avatarLoading, setAvatarLoading] = useState(false);
+  const [showPasswords, setShowPasswords] = useState({
+    current: false,
+    next: false,
+    confirm: false,
+  });
 
   const [prefs, setPrefs] = useState({
     preferredCity: user?.preferences?.preferredCity || '',
@@ -379,12 +384,23 @@ export default function UserProfilePage() {
               htmlFor="sec-current"
               error={passwordForm.formState.errors.currentPassword?.message}
             >
-              <input
-                id="sec-current"
-                type="password"
-                className={inputClassName}
-                {...passwordForm.register('currentPassword')}
-              />
+              <div className="relative">
+                <input
+                  id="sec-current"
+                  type={showPasswords.current ? 'text' : 'password'}
+                  className={`${inputClassName} pr-10`}
+                  {...passwordForm.register('currentPassword')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasswords((p) => ({ ...p, current: !p.current }))}
+                  aria-label={showPasswords.current ? 'Hide current password' : 'Show current password'}
+                  title={showPasswords.current ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  {showPasswords.current ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </FormField>
 
             <FormField
@@ -393,12 +409,23 @@ export default function UserProfilePage() {
               error={passwordForm.formState.errors.newPassword?.message}
               hint="Min 8 chars, upper, lower, number"
             >
-              <input
-                id="sec-new"
-                type="password"
-                className={inputClassName}
-                {...passwordForm.register('newPassword')}
-              />
+              <div className="relative">
+                <input
+                  id="sec-new"
+                  type={showPasswords.next ? 'text' : 'password'}
+                  className={`${inputClassName} pr-10`}
+                  {...passwordForm.register('newPassword')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasswords((p) => ({ ...p, next: !p.next }))}
+                  aria-label={showPasswords.next ? 'Hide new password' : 'Show new password'}
+                  title={showPasswords.next ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  {showPasswords.next ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </FormField>
 
             <FormField
@@ -406,12 +433,23 @@ export default function UserProfilePage() {
               htmlFor="sec-confirm"
               error={passwordForm.formState.errors.confirmPassword?.message}
             >
-              <input
-                id="sec-confirm"
-                type="password"
-                className={inputClassName}
-                {...passwordForm.register('confirmPassword')}
-              />
+              <div className="relative">
+                <input
+                  id="sec-confirm"
+                  type={showPasswords.confirm ? 'text' : 'password'}
+                  className={`${inputClassName} pr-10`}
+                  {...passwordForm.register('confirmPassword')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasswords((p) => ({ ...p, confirm: !p.confirm }))}
+                  aria-label={showPasswords.confirm ? 'Hide confirm password' : 'Show confirm password'}
+                  title={showPasswords.confirm ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  {showPasswords.confirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </FormField>
 
             <button
