@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import BackButton from '../../components/common/BackButton.jsx';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
+import ToggleSwitch from '../../components/common/ToggleSwitch.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions.js';
 import { userService } from '../../services/userService.js';
@@ -387,15 +388,13 @@ export default function UserProfilePage() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-              <input
-                type="checkbox"
-                checked={prefs.emailNotifications}
-                onChange={(e) => setPrefs((p) => ({ ...p, emailNotifications: e.target.checked }))}
-                className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
-              />
-              Receive email notifications for bookings, inquiries, and meetings
-            </label>
+            <ToggleSwitch
+              id="pref-email-notifications"
+              checked={prefs.emailNotifications}
+              onChange={(checked) => setPrefs((p) => ({ ...p, emailNotifications: checked }))}
+              label="Email notifications"
+              description="Receive emails for bookings, inquiries, and meeting updates."
+            />
 
             <button
               type="submit"

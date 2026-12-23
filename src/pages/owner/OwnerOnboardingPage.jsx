@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import BackButton from '../../components/common/BackButton.jsx';
+import CustomSelect from '../../components/common/CustomSelect.jsx';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
 import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions.js';
 import { ownerService } from '../../services/ownerService.js';
@@ -294,17 +295,14 @@ export default function OwnerOnboardingPage() {
           <>
             {canUploadDocs && (
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <select
+                <CustomSelect
                   value={docType}
-                  onChange={(e) => setDocType(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                >
-                  {documentTypes.map((dt) => (
-                    <option key={dt.value} value={dt.value}>
-                      {dt.label}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setDocType}
+                  ariaLabel="Verification document type"
+                  className="w-full sm:w-56"
+                  options={documentTypes.map((dt) => ({ value: dt.value, label: dt.label }))}
+                  placeholder="Select document type"
+                />
 
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900">
                   {uploading ? (

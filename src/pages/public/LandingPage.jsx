@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import WorkspaceCard from '../../components/cards/WorkspaceCard.jsx';
+import CustomSelect from '../../components/common/CustomSelect.jsx';
 import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions.js';
 import { searchService } from '../../services/platformServices.js';
 
@@ -181,23 +182,20 @@ export default function LandingPage() {
                 />
               </label>
 
-              <label className="relative flex items-center border-t border-slate-200 lg:border-l lg:border-t-0 dark:border-slate-700">
-                <Building2 className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
-                <select
+              <div className="flex items-center border-t border-slate-200 lg:border-l lg:border-t-0 dark:border-slate-700">
+                <CustomSelect
+                  variant="ghost"
+                  icon={Building2}
                   value={workspaceType}
-                  onChange={(e) => setWorkspaceType(e.target.value)}
-                  className="w-full rounded-xl bg-transparent py-2.5 pl-9 pr-3 text-sm text-slate-900 focus:bg-slate-50 focus:outline-none dark:text-white dark:focus:bg-slate-800"
-                >
-                  <option value="" className="dark:bg-slate-900">
-                    All Types
-                  </option>
-                  {workspaceTypes.map((t) => (
-                    <option key={t.value} value={t.value} className="dark:bg-slate-900">
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={setWorkspaceType}
+                  ariaLabel="Workspace type"
+                  className="w-full"
+                  options={[
+                    { value: '', label: 'All Types' },
+                    ...workspaceTypes.map((t) => ({ value: t.value, label: t.label })),
+                  ]}
+                />
+              </div>
 
               <button
                 type="submit"

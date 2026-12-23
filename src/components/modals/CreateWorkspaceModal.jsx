@@ -3,6 +3,7 @@ import { Building2, ImagePlus, Loader2, Star, Trash2, X } from 'lucide-react';
 import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions.js';
 import { workspaceService } from '../../services/platformServices.js';
 import { parseApiError } from '../../utils/format.js';
+import CustomSelect from '../common/CustomSelect.jsx';
 import { AlertBanner, FormField, inputClassName } from '../common/FormField.jsx';
 
 const MAX_IMAGES = 10;
@@ -342,20 +343,14 @@ export default function CreateWorkspaceModal({
                 </FormField>
 
                 <FormField label="Workspace Type *" htmlFor="ws-modal-type">
-                  <select
+                  <CustomSelect
                     id="ws-modal-type"
                     name="workspaceType"
-                    required
-                    className={inputClassName}
                     value={draft.workspaceType}
-                    onChange={(e) => setDraft((d) => ({ ...d, workspaceType: e.target.value }))}
-                  >
-                    {workspaceTypes.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(nextVal) => setDraft((d) => ({ ...d, workspaceType: nextVal }))}
+                    options={workspaceTypes.map((t) => ({ value: t.value, label: t.label }))}
+                    placeholder="Select workspace type"
+                  />
                 </FormField>
               </div>
             </div>

@@ -20,6 +20,7 @@ import ActionIconButton from '../../components/common/ActionIconButton.jsx';
 import AnalyticsPanel from '../../components/common/AnalyticsPanel.jsx';
 import BackButton from '../../components/common/BackButton.jsx';
 import CalendarIcon from '../../components/common/CalendarIcon.jsx';
+import CustomSelect from '../../components/common/CustomSelect.jsx';
 import { AlertBanner, inputClassName } from '../../components/common/FormField.jsx';
 import Pagination from '../../components/common/Pagination.jsx';
 import StatCard from '../../components/common/StatCard.jsx';
@@ -349,21 +350,22 @@ export default function OwnerDashboardPage() {
                   )}
                 </div>
 
-                <select
+                <CustomSelect
                   value={wsStatusFilter}
-                  onChange={(e) => {
-                    setWsStatusFilter(e.target.value);
+                  onChange={(nextVal) => {
+                    setWsStatusFilter(nextVal);
                     setPage(1);
                   }}
-                  aria-label="Filter by verification status"
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                >
-                  <option value="all">All statuses</option>
-                  <option value="approved">Approved</option>
-                  <option value="pending">Pending</option>
-                  <option value="rejected">Rejected</option>
-                  <option value="suspended">Suspended</option>
-                </select>
+                  ariaLabel="Filter by verification status"
+                  className="w-full sm:w-44"
+                  options={[
+                    { value: 'all', label: 'All statuses' },
+                    { value: 'approved', label: 'Approved' },
+                    { value: 'pending', label: 'Pending' },
+                    { value: 'rejected', label: 'Rejected' },
+                    { value: 'suspended', label: 'Suspended' },
+                  ]}
+                />
 
                 {(wsSearch || wsStatusFilter !== 'all') && (
                   <button

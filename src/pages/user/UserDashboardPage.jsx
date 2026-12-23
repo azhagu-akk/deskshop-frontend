@@ -8,6 +8,7 @@ import BackButton from '../../components/common/BackButton.jsx';
 import CalendarIcon from '../../components/common/CalendarIcon.jsx';
 import { AlertBanner, inputClassName } from '../../components/common/FormField.jsx';
 import Pagination from '../../components/common/Pagination.jsx';
+import StarRating from '../../components/common/StarRating.jsx';
 import StatCard from '../../components/common/StatCard.jsx';
 import { getSocket } from '../../hooks/useSocket.js';
 import {
@@ -479,17 +480,15 @@ export default function UserDashboardPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 sm:p-4">
           <form onSubmit={submitReview} className="card-surface max-h-[92vh] w-full max-w-md space-y-3 overflow-y-auto p-5 sm:p-6">
             <h2 className="text-lg font-bold">Review {reviewBooking.workspaceId?.name}</h2>
-            <select
-              className={inputClassName}
-              value={reviewDraft.rating}
-              onChange={(e) => setReviewDraft((r) => ({ ...r, rating: Number(e.target.value) }))}
-            >
-              {[5, 4, 3, 2, 1].map((n) => (
-                <option key={n} value={n}>
-                  {n} Stars
-                </option>
-              ))}
-            </select>
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                Your Rating
+              </p>
+              <StarRating
+                value={reviewDraft.rating}
+                onChange={(rating) => setReviewDraft((r) => ({ ...r, rating }))}
+              />
+            </div>
             <input
               placeholder="Title (optional)"
               className={inputClassName}

@@ -4,6 +4,7 @@ import { Loader2, Search, SlidersHorizontal } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import WorkspaceCard from '../../components/cards/WorkspaceCard.jsx';
 import BackButton from '../../components/common/BackButton.jsx';
+import CustomSelect from '../../components/common/CustomSelect.jsx';
 import DateInput from '../../components/common/DateInput.jsx';
 import { AlertBanner, FormField, inputClassName } from '../../components/common/FormField.jsx';
 import Pagination from '../../components/common/Pagination.jsx';
@@ -222,18 +223,17 @@ export default function DiscoveryPage() {
               onChange={(e) => setFilters((f) => ({ ...f, city: e.target.value, page: 1 }))}
             />
 
-            <select
-              className={inputClassName}
+            <CustomSelect
               value={filters.workspaceType}
-              onChange={(e) => setFilters((f) => ({ ...f, workspaceType: e.target.value, page: 1 }))}
-            >
-              <option value="">All workspace types</option>
-              {workspaceTypes.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
+              onChange={(nextVal) =>
+                setFilters((f) => ({ ...f, workspaceType: nextVal, page: 1 }))
+              }
+              ariaLabel="Workspace type"
+              options={[
+                { value: '', label: 'All workspace types' },
+                ...workspaceTypes.map((t) => ({ value: t.value, label: t.label })),
+              ]}
+            />
 
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -263,15 +263,18 @@ export default function DiscoveryPage() {
                 value={filters.maxPrice}
                 onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value, page: 1 }))}
               />
-              <select
-                className={inputClassName}
+              <CustomSelect
                 value={filters.minRating}
-                onChange={(e) => setFilters((f) => ({ ...f, minRating: e.target.value, page: 1 }))}
-              >
-                <option value="">Any rating</option>
-                <option value="4">4.0+ stars</option>
-                <option value="3">3.0+ stars</option>
-              </select>
+                onChange={(nextVal) =>
+                  setFilters((f) => ({ ...f, minRating: nextVal, page: 1 }))
+                }
+                ariaLabel="Minimum rating"
+                options={[
+                  { value: '', label: 'Any rating' },
+                  { value: '4', label: '4.0+ stars' },
+                  { value: '3', label: '3.0+ stars' },
+                ]}
+              />
             </div>
 
             <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
@@ -336,17 +339,23 @@ export default function DiscoveryPage() {
                     Compare ({compareIds.length})
                   </button>
                 )}
-                <select
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                <CustomSelect
+                  size="sm"
+                  align="right"
+                  className="w-44"
                   value={filters.sort}
-                  onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value, page: 1 }))}
-                >
-                  <option value="newest">Sort: Newest First</option>
-                  <option value="relevance">Sort: Relevance</option>
-                  <option value="price_asc">Price: Low to High</option>
-                  <option value="price_desc">Price: High to Low</option>
-                  <option value="rating_desc">Rating: High to Low</option>
-                </select>
+                  onChange={(nextVal) =>
+                    setFilters((f) => ({ ...f, sort: nextVal, page: 1 }))
+                  }
+                  ariaLabel="Sort workspaces"
+                  options={[
+                    { value: 'newest', label: 'Sort: Newest First' },
+                    { value: 'relevance', label: 'Sort: Relevance' },
+                    { value: 'price_asc', label: 'Price: Low to High' },
+                    { value: 'price_desc', label: 'Price: High to Low' },
+                    { value: 'rating_desc', label: 'Rating: High to Low' },
+                  ]}
+                />
               </div>
             </div>
 

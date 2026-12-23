@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  CheckCircle2,
   Loader2,
   MapPin,
   Maximize2,
@@ -614,23 +615,37 @@ export default function WorkspaceDetailsPage() {
                   onChange={(e) => setMeetingForm((m) => ({ ...m, endTime: e.target.value }))}
                 />
               </div>
-              <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                {[
-                  ['quietEnvironment', 'Quiet working environment'],
-                  ['collaborativeEnvironment', 'Collaborative environment'],
-                  ['networkingOpportunities', 'Networking opportunities'],
-                  ['privateWorkingArea', 'Private working area'],
-                  ['teamCollaborationFacilities', 'Team collaboration facilities'],
-                ].map(([key, label]) => (
-                  <label key={key} className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={meetingForm[key]}
-                      onChange={(e) => setMeetingForm((m) => ({ ...m, [key]: e.target.checked }))}
-                    />
-                    {label}
-                  </label>
-                ))}
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  Workspace Expectations
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    ['quietEnvironment', 'Quiet environment'],
+                    ['collaborativeEnvironment', 'Collaborative'],
+                    ['networkingOpportunities', 'Networking'],
+                    ['privateWorkingArea', 'Private area'],
+                    ['teamCollaborationFacilities', 'Team facilities'],
+                  ].map(([key, label]) => {
+                    const active = Boolean(meetingForm[key]);
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setMeetingForm((m) => ({ ...m, [key]: !m[key] }))}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                          active
+                            ? 'border-brand-600 bg-brand-50 text-brand-700 shadow-xs dark:border-brand-500 dark:bg-brand-500/20 dark:text-brand-200'
+                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        {active && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <button
                 type="submit"
