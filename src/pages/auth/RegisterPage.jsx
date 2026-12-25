@@ -58,17 +58,17 @@ export default function RegisterPage() {
         password: values.password,
         ...(values.role === 'owner'
           ? {
-              businessName: values.businessName,
-              businessEmail: values.businessEmail || values.email,
-              businessPhone: values.businessPhone || values.phone || undefined,
-              businessAddress: values.city ? { city: values.city } : undefined,
-            }
+            businessName: values.businessName,
+            businessEmail: values.businessEmail || values.email,
+            businessPhone: values.businessPhone || values.phone || undefined,
+            businessAddress: values.city ? { city: values.city } : undefined,
+          }
           : {}),
       };
 
       const res = await authService.register(payload);
       // Clear refresh cookie so the newly registered user signs in explicitly from /login
-      await authService.logout().catch(() => {});
+      await authService.logout().catch(() => { });
 
       const msg =
         res.message ||
@@ -110,11 +110,10 @@ export default function RegisterPage() {
               key={value}
               type="button"
               onClick={() => setValue('role', value, { shouldValidate: true })}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
-                active
-                  ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-100'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 hover:text-black'
-              }`}
+              className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${active
+                ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-100'
+                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 hover:text-black'
+                }`}
             >
               <Icon className="h-4 w-4" />
               {label}
@@ -186,7 +185,7 @@ export default function RegisterPage() {
                 placeholder="hello@yourbusiness.com"
                 className={inputClassName}
                 {...register('businessEmail')}
-ma              />
+              />
             </FormField>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <FormField label="City" htmlFor="reg-city" error={errors.city?.message}>

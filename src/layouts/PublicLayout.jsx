@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Building2, LogOut, Menu, X } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import NotificationBell from '../components/common/NotificationBell.jsx';
-import ThemeToggle from '../components/common/ThemeToggle.jsx';
 import ConfirmModal from '../components/modals/ConfirmModal.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 
@@ -76,11 +74,8 @@ export default function PublicLayout() {
               {socketConnected ? 'Live' : 'Offline'}
             </span>
 
-            <ThemeToggle />
-
             {isAuthenticated && user ? (
               <>
-                <NotificationBell />
                 <Link
                   to="/profile"
                   className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
@@ -130,8 +125,6 @@ export default function PublicLayout() {
 
           {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
-            {isAuthenticated && user && <NotificationBell />}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}

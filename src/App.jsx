@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { BrowserRouter, useLocation } from 'react-router-dom';
+import FloatingControls from './components/common/FloatingControls.jsx';
 import { useAuthBootstrap } from './hooks/useAuth.js';
 import { useSocketInit } from './hooks/useSocket.js';
 import AppRoutes from './routes/AppRoutes.jsx';
@@ -34,6 +35,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <AppRoutes />
+      <FloatingControls />
     </BrowserRouter>
   );
 }

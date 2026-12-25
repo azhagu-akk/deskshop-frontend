@@ -8,7 +8,6 @@ import {
   MapPin,
 } from 'lucide-react';
 import { Link, Outlet } from 'react-router-dom';
-import ThemeToggle from '../components/common/ThemeToggle.jsx';
 
 const SHOWCASE_SLIDES = [
   {
@@ -111,17 +110,16 @@ export default function AuthLayout() {
           <span className="text-base font-bold tracking-tight sm:text-lg">DeskShop</span>
         </Link>
 
-        <div className="flex items-center gap-2.5">
-          {/* <Link
+        {/* <div className="flex items-center gap-2.5">
+          <Link
             to="/"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/40 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20 sm:px-3.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Back to Home</span>
             <span className="sm:hidden">Home</span>
-          </Link> */}
-          <ThemeToggle />
-        </div>
+          </Link>
+        </div> */}
       </header>
 
       {/* Main Content Layer */}

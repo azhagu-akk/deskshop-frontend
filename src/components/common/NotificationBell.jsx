@@ -6,7 +6,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { getSocket } from '../../hooks/useSocket.js';
 import { notificationService } from '../../services/platformServices.js';
 
-export default function NotificationBell() {
+export default function NotificationBell({ placement = 'bottom', variant = 'default' }) {
   const { user } = useAuth();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -77,25 +77,38 @@ export default function NotificationBell() {
     queryClient.invalidateQueries({ queryKey: ['notifications'] });
   };
 
+  const popoverPosition =
+    placement === 'top'
+      ? 'fixed inset-x-3 bottom-32 z-50 sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:top-auto sm:mb-3 sm:w-80'
+      : 'fixed inset-x-3 top-[4.5rem] z-50 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80';
+
+  const buttonClasses =
+    variant === 'floating'
+      ? 'h-10 w-10 rounded-full border-slate-200/90 bg-white/90 shadow-lg shadow-slate-900/15 backdrop-blur-md hover:scale-105 hover:bg-white sm:h-11 sm:w-11 dark:border-slate-700/90 dark:bg-slate-900/90 dark:shadow-black/40 dark:hover:bg-slate-800'
+      : 'h-9 w-9 rounded-xl border-slate-200 bg-white hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700';
+
   return (
     <div ref={containerRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Notifications"
+        title="Notifications"
         aria-expanded={open}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:text-black"
+        className={`relative inline-flex items-center justify-center border text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white ${buttonClasses}`}
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="fixed inset-x-3 top-[4.5rem] z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 dark:border-slate-700 dark:bg-slate-900">
+        <div
+          className={`${popoverPosition} overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900`}
+        >
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
             <p className="text-sm font-semibold text-slate-900 dark:text-white">Notifications</p>
             {unreadCount > 0 && (

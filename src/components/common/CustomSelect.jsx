@@ -84,7 +84,9 @@ export default function CustomSelect({
       {open && (
         <ul
           role="listbox"
-          className={`absolute z-50 mt-1.5 max-h-60 min-w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-950/5 dark:border-slate-700 dark:bg-slate-900 dark:ring-white/5 ${
+          className={`absolute z-50 mt-1.5 ${
+            /\bmax-h-/.test(menuClassName) ? '' : 'max-h-60'
+          } min-w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-950/5 dark:border-slate-700 dark:bg-slate-900 dark:ring-white/5 ${
             align === 'right' ? 'right-0' : 'left-0'
           } ${menuClassName}`}
         >

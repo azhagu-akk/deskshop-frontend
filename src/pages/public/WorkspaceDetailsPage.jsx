@@ -30,12 +30,26 @@ import {
 } from '../../services/platformServices.js';
 import { formatCurrency, parseApiError } from '../../utils/format.js';
 
-const getLocalToday = () => {
-  const now = new Date();
+const getLocalToday = (now = new Date()) => {
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+};
+
+const timeToMinutes = (hhmm = '00:00') => {
+  const [h, m] = String(hhmm).split(':').map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
+  return h * 60 + m;
+};
+
+const isSlotEnded = (slotDate, slotEnd, currentNow) => {
+  if (!slotDate || !slotEnd) return false;
+  const todayStr = getLocalToday(currentNow);
+  if (slotDate < todayStr) return true;
+  if (slotDate > todayStr) return false;
+  const currentMinutes = currentNow.getHours() * 60 + currentNow.getMinutes();
+  return timeToMinutes(slotEnd) <= currentMinutes;
 };
 
 export default function WorkspaceDetailsPage() {
@@ -44,8 +58,14 @@ export default function WorkspaceDetailsPage() {
   const socketConnected = useSelector((state) => state.ui.socketConnected);
   const queryClient = useQueryClient();
 
-  const today = getLocalToday();
-  const [date, setDate] = useState(today);
+  const [now, setNow] = useState(() => new Date());
+  const today = getLocalToday(now);
+  const [date, setDate] = useState(() => getLocalToday(new Date()));
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [startTime, setStartTime] = useState('10:00');
   const [endTime, setEndTime] = useState('12:00');
   const [persons, setPersons] = useState(1);
@@ -120,9 +140,18 @@ export default function WorkspaceDetailsPage() {
     };
   }, [workspace?._id, date, queryClient]);
 
+  const selectedRangeEnded = isSlotEnded(date, endTime, now);
+
   const handleCheckQuote = async () => {
     setFeedback({ variant: '', message: '' });
     setQuote(null);
+    if (isSlotEnded(date, endTime, new Date())) {
+      setFeedback({
+        variant: 'error',
+        message: 'Selected time slot has already ended. Please choose an upcoming time.',
+      });
+      return;
+    }
     try {
       const res = await availabilityService.check(workspace._id, {
         date,
@@ -143,6 +172,13 @@ export default function WorkspaceDetailsPage() {
   const handleBook = async (e) => {
     e.preventDefault();
     setFeedback({ variant: '', message: '' });
+    if (isSlotEnded(date, endTime, new Date())) {
+      setFeedback({
+        variant: 'error',
+        message: 'Selected time slot has already ended. Please choose an upcoming time.',
+      });
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await bookingService.create({
@@ -353,23 +389,41 @@ export default function WorkspaceDetailsPage() {
               <>
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
                   {slots.map((slot) => {
+                    const isEnded = Boolean(slot.isEnded) || isSlotEnded(date, slot.slotEnd, now);
+                    const isUnavailable = slot.isBlocked || isEnded || slot.availableSeats === 0;
                     const isSelected =
+                      !isEnded &&
                       !slot.isBlocked &&
                       slot.slotStart >= startTime &&
                       slot.slotEnd <= endTime;
-                    const tone = slot.isBlocked
-                      ? 'border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed dark:border-slate-800 dark:bg-slate-800'
-                      : slot.availableSeats === 0
-                        ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
-                        : slot.availableSeats <= Math.ceil(slot.totalSeats * 0.25)
-                          ? 'border-amber-200 bg-amber-50 text-amber-800 hover:border-amber-400 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300'
-                          : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300';
+                    const tone = isEnded
+                      ? 'border-dashed border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed opacity-75 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-500'
+                      : slot.isBlocked
+                        ? 'border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed dark:border-slate-800 dark:bg-slate-800'
+                        : slot.availableSeats === 0
+                          ? 'border-rose-200 bg-rose-50 text-rose-700 cursor-not-allowed dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
+                          : slot.availableSeats <= Math.ceil(slot.totalSeats * 0.25)
+                            ? 'border-amber-200 bg-amber-50 text-amber-800 hover:border-amber-400 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300'
+                            : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300';
                     return (
                       <button
                         key={slot.slotStart}
                         type="button"
-                        disabled={slot.isBlocked || slot.availableSeats === 0}
+                        disabled={isUnavailable}
+                        title={
+                          isEnded
+                            ? 'This time slot has ended'
+                            : slot.isBlocked
+                              ? slot.blockReason || 'Blocked by owner'
+                              : slot.availableSeats === 0
+                                ? 'All seats reserved'
+                                : 'Click to select this time slot'
+                        }
                         onClick={() => {
+                          if (isSlotEnded(date, slot.slotEnd, new Date())) {
+                            setNow(new Date());
+                            return;
+                          }
                           setActionTab('book');
                           setStartTime(slot.slotStart);
                           setEndTime(slot.slotEnd);
@@ -379,17 +433,19 @@ export default function WorkspaceDetailsPage() {
                           isSelected ? 'ring-2 ring-brand-500 ring-offset-1 dark:ring-offset-slate-900' : ''
                         }`}
                       >
-                        <p className="text-xs font-bold">
+                        <p className={`text-xs font-bold ${isEnded ? 'line-through' : ''}`}>
                           {slot.slotStart}–{slot.slotEnd}
                         </p>
                         <p className="mt-0.5 text-[11px]">
-                          {slot.isBlocked
-                            ? 'Blocked'
-                            : slot.availableSeats === 0
-                              ? 'Full'
-                              : `${slot.availableSeats}/${slot.totalSeats} free`}
+                          {isEnded
+                            ? 'Ended'
+                            : slot.isBlocked
+                              ? 'Blocked'
+                              : slot.availableSeats === 0
+                                ? 'Full'
+                                : `${slot.availableSeats}/${slot.totalSeats} free`}
                         </p>
-                        {slot.reservedSeats > 0 && !slot.isBlocked && (
+                        {slot.reservedSeats > 0 && !slot.isBlocked && !isEnded && (
                           <p className="mt-0.5 text-[10px] opacity-80">
                             {slot.reservedSeats} reserved
                           </p>
@@ -415,6 +471,10 @@ export default function WorkspaceDetailsPage() {
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-slate-400" />
                     Blocked
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full border border-dashed border-slate-400 bg-slate-200 dark:bg-slate-700" />
+                    Ended
                   </span>
                   <span className="ml-auto hidden sm:inline">Click any free slot to select time</span>
                 </div>
@@ -540,10 +600,17 @@ export default function WorkspaceDetailsPage() {
                 />
               </FormField>
 
+              {selectedRangeEnded && (
+                <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                  Selected time has ended for this date. Pick an upcoming slot to book.
+                </p>
+              )}
+
               <button
                 type="button"
+                disabled={selectedRangeEnded}
                 onClick={handleCheckQuote}
-                className="w-full rounded-xl border border-brand-600 py-2 text-xs font-semibold text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-500/10"
+                className="w-full rounded-xl border border-brand-600 py-2 text-xs font-semibold text-brand-600 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-brand-500/10"
               >
                 Check Availability &amp; Price
               </button>
@@ -567,8 +634,8 @@ export default function WorkspaceDetailsPage() {
 
               <button
                 type="submit"
-                disabled={submitting}
-                className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                disabled={submitting || selectedRangeEnded}
+                className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? 'Submitting…' : 'Request Booking'}
               </button>

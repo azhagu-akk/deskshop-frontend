@@ -128,14 +128,16 @@ export default function LandingPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-5 sm:space-y-16 sm:px-6 sm:py-8 lg:px-8">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl shadow-xl shadow-slate-900/10 sm:rounded-3xl dark:shadow-black/40">
-        <img
-          src="/images/hero-lounge.webp"
-          alt="Sunlit modern DeskShop co-working lounge with oak desks and glass skyline windows"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+      <section className="relative z-20 rounded-2xl shadow-xl shadow-slate-900/10 sm:rounded-3xl dark:shadow-black/40">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl sm:rounded-3xl">
+          <img
+            src="/images/hero-lounge.webp"
+            alt="Sunlit modern DeskShop co-working lounge with oak desks and glass skyline windows"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+        </div>
 
         <div className="relative z-10 px-5 py-10 sm:px-10 sm:py-20 lg:px-14 lg:py-24">
           <div className="max-w-2xl">
@@ -156,7 +158,7 @@ export default function LandingPage() {
             {/* Quick Search Bar */}
             <form
               onSubmit={handleQuickSearch}
-              className="mt-6 grid gap-2 rounded-2xl border border-white/20 bg-white/95 p-2 shadow-2xl backdrop-blur-md sm:mt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.85fr_1fr_auto] dark:border-slate-700/80 dark:bg-slate-900/95"
+              className="relative z-30 mt-6 grid gap-2 rounded-2xl border border-white/20 bg-white/95 p-2 shadow-2xl backdrop-blur-md sm:mt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.85fr_1fr_auto] dark:border-slate-700/80 dark:bg-slate-900/95"
             >
               <label className="relative flex items-center">
                 <MapPin className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
@@ -182,7 +184,7 @@ export default function LandingPage() {
                 />
               </label>
 
-              <div className="flex items-center border-t border-slate-200 lg:border-l lg:border-t-0 dark:border-slate-700">
+              <div className="relative z-50 flex items-center border-t border-slate-200 lg:border-l lg:border-t-0 dark:border-slate-700">
                 <CustomSelect
                   variant="ghost"
                   icon={Building2}
@@ -190,6 +192,7 @@ export default function LandingPage() {
                   onChange={setWorkspaceType}
                   ariaLabel="Workspace type"
                   className="w-full"
+                  menuClassName="min-w-[200px] max-h-[142px] sm:max-h-[158px]"
                   options={[
                     { value: '', label: 'All Types' },
                     ...workspaceTypes.map((t) => ({ value: t.value, label: t.label })),
