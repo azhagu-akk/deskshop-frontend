@@ -1,12 +1,23 @@
 import { apiClient } from './apiClient.js';
 
+let staleLogoutController = null;
+
+export const cancelStaleLogout = () => {
+  if (staleLogoutController) {
+    staleLogoutController.abort();
+    staleLogoutController = null;
+  }
+};
+
 export const authService = {
   async register(payload) {
+    cancelStaleLogout();
     const { data } = await apiClient.post('/auth/register', payload);
     return data;
   },
 
   async login(payload) {
+    cancelStaleLogout();
     const { data } = await apiClient.post('/auth/login', payload);
     return data;
   },
@@ -16,9 +27,21 @@ export const authService = {
     return data;
   },
 
-  async logout() {
-    const { data } = await apiClient.post('/auth/logout');
+  async logout(options = {}) {
+    const { data } = await apiClient.post('/auth/logout', undefined, options);
     return data;
+  },
+
+  logoutStaleSession() {
+    cancelStaleLogout();
+    const controller = new AbortController();
+    staleLogoutController = controller;
+    return apiClient
+      .post('/auth/logout', undefined, { signal: controller.signal, timeout: 8000 })
+      .catch(() => {})
+      .finally(() => {
+        if (staleLogoutController === controller) staleLogoutController = null;
+      });
   },
 
   async me() {

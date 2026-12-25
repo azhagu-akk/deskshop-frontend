@@ -133,6 +133,9 @@ export default function LandingPage() {
           <img
             src="/images/hero-lounge.webp"
             alt="Sunlit modern DeskShop co-working lounge with oak desks and glass skyline windows"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/30" />
@@ -251,6 +254,8 @@ export default function LandingPage() {
               <img
                 src={cat.image}
                 alt={cat.title}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
@@ -400,6 +405,8 @@ export default function LandingPage() {
             <img
               src="/images/owner-cta-lounge.webp"
               alt="Warm golden-hour boutique co-working reception and lounge"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>

@@ -88,6 +88,9 @@ export default function AuthLayout() {
             key={item.image}
             src={item.image}
             alt={item.title}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            fetchPriority={idx === 0 ? 'high' : 'low'}
+            decoding="async"
             className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
               idx === activeSlide
                 ? 'scale-100 opacity-100'
