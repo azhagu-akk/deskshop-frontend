@@ -41,7 +41,14 @@ const toDraft = (workspace) => {
     hourlyRate: workspace.pricing?.hourlyRate ?? '',
     dailyRate: workspace.pricing?.dailyRate ?? '',
     monthlyRate: workspace.pricing?.monthlyRate ?? '',
-    amenities: (workspace.amenities || []).map((a) => (typeof a === 'string' ? a : a._id)),
+    amenities: [
+      ...new Set(
+        (workspace.amenities || [])
+          .map((a) => (typeof a === 'string' ? a : a?._id))
+          .filter(Boolean)
+          .map(String)
+      ),
+    ],
   };
 };
 
@@ -736,17 +743,18 @@ export default function CreateWorkspaceModal({
               </label>
               <div className="flex flex-wrap gap-2">
                 {amenities.map((a) => {
-                  const selected = draft.amenities.includes(a._id);
+                  const id = String(a._id);
+                  const selected = draft.amenities.includes(id);
                   return (
                     <button
-                      key={a._id}
+                      key={id}
                       type="button"
                       onClick={() =>
                         setDraft((d) => ({
                           ...d,
                           amenities: selected
-                            ? d.amenities.filter((x) => x !== a._id)
-                            : [...d.amenities, a._id],
+                            ? d.amenities.filter((x) => x !== id)
+                            : [...d.amenities, id],
                         }))
                       }
                       className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
@@ -759,6 +767,36 @@ export default function CreateWorkspaceModal({
                     </button>
                   );
                 })}
+                {(workspace?.amenities || [])
+                  .filter((a) => {
+                    const id = String(typeof a === 'string' ? a : a?._id || '');
+                    return (
+                      id &&
+                      draft.amenities.includes(id) &&
+                      !amenities.some((active) => String(active._id) === id)
+                    );
+                  })
+                  .map((a) => {
+                    const id = String(typeof a === 'string' ? a : a._id);
+                    const label = typeof a === 'object' && a?.name ? a.name : 'Archived amenity';
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        title="This amenity was deactivated by an admin. Click to remove it from this listing."
+                        onClick={() =>
+                          setDraft((d) => ({
+                            ...d,
+                            amenities: d.amenities.filter((x) => x !== id),
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 transition hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200"
+                      >
+                        {label} (Inactive)
+                        <X className="h-3 w-3" />
+                      </button>
+                    );
+                  })}
               </div>
             </div>
           </div>
